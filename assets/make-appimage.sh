@@ -24,10 +24,12 @@ export DESKTOP=/usr/share/applications/org.libresplit.LibreSplit.desktop
 export ICON=/usr/share/icons/hicolor/256x256/apps/libresplit.png
 export ANYLINUX_LIB=1
 export DEPLOY_GLIB_NETWORKING=1
+export MAIN_BIN=libresplit
+export USE_HOST_DRIVERS=1
 
 rm -rf "$APPDIR"
 
 # Container runs as root so bypass protection for the test run.
 BYPASS_ROOT_PROTECTION_CHECKS=1 /tmp/quick-sharun /usr/bin/libresplit /usr/bin/libresplit-ctl
-cp assets/appimage.sh "$APPDIR/AppRun.sh"
+echo '[ "$#" = 0 ] || MAIN_BIN=libresplit-ctl' > "$APPDIR/bin/libresplit-dispatch.hook"
 /tmp/quick-sharun --make-appimage
